@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12283f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="أسئلة الدكتور">
+<title>التخطيط الاستراتيجي — أسئلة الدكتور</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+  background:#eef1f6;color:#111827;line-height:1.6;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:560px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#eef1f6}
+header{background:linear-gradient(160deg,#12283f 0%,#1c4a5f 100%);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 18px 16px}
+header h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.2px}
+header p{margin:6px 0 0;font-size:13px;opacity:.85}
+main{flex:1;padding:16px 14px calc(22px + env(safe-area-inset-bottom))}
+.card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06)}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  border:0;border-radius:14px;padding:16px 18px;font-size:17px;font-weight:700;
+  font-family:inherit;background:#12283f;color:#fff;cursor:pointer;margin-top:12px;
+  min-height:56px;
+}
+.btn.ghost{background:#fff;color:#12283f;border:1.5px solid #cbd5e1}
+.btn.small{padding:11px 14px;font-size:14px;min-height:44px;margin-top:0;width:auto}
+.btn:active{transform:translateY(1px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{
+  border:1.5px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;
+  padding:10px 15px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;min-height:42px;
+}
+.chip.on{background:#12283f;border-color:#12283f;color:#fff}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.muted{color:#64748b;font-size:13px}
+.bar{height:8px;border-radius:99px;background:#dde3ec;overflow:hidden;margin:2px 0 0}
+.bar > i{display:block;height:100%;background:linear-gradient(90deg,#0f766e,#22c55e);border-radius:99px;transition:width .25s}
+.stats{display:flex;gap:8px;align-items:center}
+.pill{border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700;white-space:nowrap}
+.pill.ok{background:#dcfce7;color:#166534}
+.pill.bad{background:#fee2e2;color:#991b1b}
+.pill.neutral{background:#e2e8f0;color:#334155}
+.badge{display:inline-block;background:#e0f2f1;color:#0f766e;border-radius:8px;padding:3px 9px;font-size:12px;font-weight:700}
+.qnum{font-size:12px;color:#64748b;font-weight:600}
+.qtext{
+  direction:ltr;text-align:left;font-size:18px;font-weight:600;line-height:1.45;
+  margin:12px 0 4px;color:#0f172a;unicode-bidi:isolate;
+}
+.opts{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.opt{
+  display:flex;gap:10px;align-items:flex-start;text-align:left;direction:ltr;unicode-bidi:isolate;
+  width:100%;background:#f8fafc;border:1.5px solid #dbe2ea;border-radius:14px;
+  padding:14px 14px;font-family:inherit;font-size:16px;line-height:1.4;color:#0f172a;
+  cursor:pointer;min-height:54px;
+}
+.opt .k{
+  flex:0 0 auto;width:24px;height:24px;border-radius:7px;background:#e2e8f0;color:#334155;
+  font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;
+}
+.opt .t{flex:1;padding-top:1px}
+.opt.correct{background:#ecfdf5;border-color:#22c55e}
+.opt.correct .k{background:#22c55e;color:#fff}
+.opt.wrong{background:#fef2f2;border-color:#ef4444}
+.opt.wrong .k{background:#ef4444;color:#fff}
+.opt.dim{opacity:.55}
+.opt[disabled]{cursor:default}
+.fb{margin-top:14px;border-radius:14px;padding:13px 14px;font-size:15px;display:none}
+.fb.show{display:block}
+.fb.ok{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46}
+.fb.no{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.fb b{display:block;font-size:15px;margin-bottom:4px}
+.fb .ans{direction:ltr;text-align:left;unicode-bidi:isolate;font-weight:700}
+.fb .why{margin-top:6px;color:#334155;font-size:14.5px;line-height:1.65}
+.done-num{font-size:44px;font-weight:800;color:#0f766e;line-height:1.1;text-align:center;margin:6px 0 0}
+.done-sub{text-align:center;color:#64748b;font-size:14px;margin:2px 0 14px}
+.list{margin:10px 0 0;padding:0;list-style:none}
+.list li{border-top:1px solid #eef2f7;padding:9px 0;font-size:14px;display:flex;gap:8px}
+.list li span.n{color:#94a3b8;font-weight:700;flex:0 0 auto}
+.list li span.q{direction:ltr;text-align:left;unicode-bidi:isolate;color:#334155}
+.hint{font-size:12.5px;color:#64748b;margin-top:12px;text-align:center}
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.x{background:#fff;border:1.5px solid #cbd5e1;color:#334155;border-radius:10px;width:40px;height:40px;font-size:18px;font-family:inherit;cursor:pointer;flex:0 0 auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>التخطيط الاستراتيجي — أسئلة الدكتور</h1>
+  <p>أسئلة آخر كل محاضرة، زي ما هي مكتوبة في شرائح الدكتور · ٨٠ سؤال</p>
+</header>
+<main id="app"></main>
+</div>
+<script>
+const DATA = [{"n":1,"lec":"6","k":"tf","q":"Organizations invest in social media only because it is popular.","o":["True","False"],"a":1,"r":"الشركات بتستثمر في السوشيال ميديا عشان تحقق أهداف استراتيجية (إيرادات وعلاقات وميزة تنافسية)، مش عشان الترند."},{"n":2,"lec":"6","k":"tf","q":"Social media can create a competitive advantage by strengthening relationships and delivering value.","o":["True","False"],"a":0,"r":"علاقات أقوى + قيمة بتوصل للعميل = ميزة تنافسية."},{"n":3,"lec":"6","k":"tf","q":"L'Oréal uses influencer relationships and valuable content to connect with global audiences.","o":["True","False"],"a":0,"r":"لوريال هي مثال الشرائح على المؤثرين والمحتوى القيّم."},{"n":4,"lec":"6","k":"tf","q":"A successful social media strategy should focus only on increasing the number of followers.","o":["True","False"],"a":1,"r":"التركيز على عدد المتابعين لوحده مش استراتيجية؛ المهم الأهداف والنتائج."},{"n":5,"lec":"6","k":"tf","q":"Wells Fargo uses social media tools to support specific business goals","o":["True","False"],"a":0,"r":"ويلز فارجو بتستخدم أدوات السوشيال لخدمة أهداف عمل محددة، زي المدونات لمشاركة المعرفة."},{"n":6,"lec":"6","k":"tf","q":"Resources include people, technology, information, brand, and capital","o":["True","False"],"a":0,"r":"الموارد = الناس، التكنولوجيا، المعلومات، البراند، رأس المال."},{"n":7,"lec":"6","k":"tf","q":"Capabilities refer to the assets an organization owns.","o":["True","False"],"a":1,"r":"ده تعريف الموارد. القدرات = طريقة استخدام وتنسيق الموارد."},{"n":8,"lec":"6","k":"tf","q":"Competitors' actions and industry evolution can weaken a competitive advantage.","o":["True","False"],"a":0,"r":"تحركات المنافسين وتطور الصناعة بيضعّفوا الميزة مع الوقت."},{"n":9,"lec":"6","k":"tf","q":"Michael Porter developed the Five Forces Model to analyze industry competition.","o":["True","False"],"a":0,"r":"مايكل بورتر صاحب نموذج القوى الخمس."},{"n":10,"lec":"6","k":"tf","q":"The Five Forces Model includes buyers' bargaining power and suppliers' bargaining.","o":["True","False"],"a":0,"r":"قوة المشترين وقوة الموردين من القوى الخمس."},{"n":11,"lec":"6","k":"mcq","q":"What is the main purpose of using social media strategically?","o":["Increase costs","Create competitive advantage","Reduce customer relationships","Avoid business goals"],"a":1,"r":"الغرض استراتيجي: بناء ميزة تنافسية، مش مجرد تواجد."},{"n":12,"lec":"6","k":"mcq","q":"Which company uses influencer relationships and valuable content to build competitive advantage?","o":["Wells Fargo","Trunk Club","L'Oréal","Microsoft"],"a":2,"r":"لوريال هي مثال المؤثرين والمحتوى القيّم."},{"n":13,"lec":"6","k":"mcq","q":"Which of the following is a strategic goal of social media?","o":["Reduce revenue","Reduce communication","Increase operating costs","Grow revenue"],"a":3,"r":"من الأهداف الاستراتيجية للسوشيال ميديا: زيادة الإيرادات."},{"n":14,"lec":"6","k":"mcq","q":"What do blogs help organizations do in the Wells Fargo example?","o":["Share knowledge","Increase prices","Reduce productivity","Replace employees"],"a":0,"r":"المدونات في مثال ويلز فارجو هدفها مشاركة المعرفة."},{"n":15,"lec":"6","k":"mcq","q":"What are resources?","o":["The way an organization coordinates its assets","The assets available to an organization","Competitors' strategies","Customer bargaining power"],"a":1,"r":"الموارد = الأصول المتاحة للمنظمة."},{"n":16,"lec":"6","k":"mcq","q":"What are capabilities?","o":["The organization's financial profits","The assets owned by competitors","How an organization uses and coordinates its resources","The number of customers"],"a":2,"r":"القدرات = إزاي المنظمة بتستخدم وتنسق مواردها."},{"n":17,"lec":"6","k":"mcq","q":"What is a major challenge in sustaining competitive advantage?","o":["Avoiding all changes","Ignoring competitors","Stopping innovation","Adapting to external pressures"],"a":3,"r":"التحدي الأساسي هو التكيّف مع الضغوط الخارجية."},{"n":18,"lec":"6","k":"mcq","q":"Who is associated with the Five Forces Model?","o":["Michael Porter","Steve Jobs","Bill Gates","Henry Ford"],"a":0,"r":"مايكل بورتر."},{"n":19,"lec":"6","k":"mcq","q":"Which of the following is NOT one of Porter's Five Forces?","o":["Threat of new entrants","Buyers' bargaining power","Employee satisfaction","Threat of substitutesal"],"a":2,"r":"القوى الخمس: المنافسة، الداخلين الجدد، البدائل، المشترين، الموردين. رضا الموظفين مش منهم."},{"n":20,"lec":"6","k":"mcq","q":"The Five Forces Model helps organizations understand?","o":["Employee salaries only","Industry attractiveness and profitability","Social media followers","Internl communication only"],"a":1,"r":"النموذج بيوضح جاذبية الصناعة وربحيتها."},{"n":21,"lec":"7","k":"tf","q":"In SWOT analysis, strengths and weaknesses are considered internal factors.","o":["True","False"],"a":0,"r":"S و W عوامل داخلية، و O و T خارجية."},{"n":22,"lec":"7","k":"tf","q":"Porter's Five Forces includes the threat of new entrants and the threat of substitutes.","o":["True","False"],"a":0,"r":"الداخلين الجدد والبدائل من القوى الخمس."},{"n":23,"lec":"7","k":"tf","q":"A focus strategy targets a narrow market segment.","o":["True","False"],"a":0,"r":"استراتيجية التركيز بتستهدف شريحة سوق ضيقة."},{"n":24,"lec":"7","k":"tf","q":"Differentiation means offering customers something distinctive and valuable.","o":["True","False"],"a":0,"r":"التمييز = حاجة مميزة وقيّمة للعميل."},{"n":25,"lec":"7","k":"tf","q":"Opportunities and threats are internal factors in SWOT analysis.","o":["True","False"],"a":1,"r":"الفرص والتهديدات خارجية، مش داخلية."},{"n":26,"lec":"7","k":"tf","q":"Cost leadership means setting the lowest selling price, even if product quality is reduced.","o":["True","False"],"a":1,"r":"قيادة التكلفة = أقل تكلفة مع الحفاظ على الجودة المطلوبة، مش تقليل الجودة."},{"n":27,"lec":"7","k":"tf","q":"The three generic strategies presented by Porter are Cost Leadership, Differentiation, and Focus.","o":["True","False"],"a":0,"r":"الاستراتيجيات الثلاث: قيادة التكلفة، التمييز، التركيز."},{"n":28,"lec":"7","k":"tf","q":"“Stuck in the Middle” is considered a fourth generic strategy.","o":["True","False"],"a":1,"r":"Stuck in the middle مش استراتيجية رابعة، دي وضعية فشل: لا تكلفة ولا تمييز."},{"n":29,"lec":"7","k":"tf","q":"A company following cost leadership should reduce costs while maintaining the quality customers require.","o":["True","False"],"a":0,"r":"أقل تكلفة بشرط الحفاظ على الجودة اللي العميل بيطلبها."},{"n":30,"lec":"7","k":"tf","q":"A focus strategy can be based on either cost advantage or differentiation within a chosen niche.","o":["True","False"],"a":0,"r":"التركيز ممكن يكون على التكلفة أو على التمييز داخل الشريحة."},{"n":31,"lec":"7","k":"mcq","q":"What is a main purpose of strategic planning?","o":["To avoid measuring results","To focus only on daily tasks","To eliminate competition","To set long-term direction and decide how to achieve goals"],"a":3,"r":"التخطيط = اتجاه طويل المدى + طريقة تحقيقه."},{"n":32,"lec":"7","k":"mcq","q":"Which item is NOT one of Porter's Five Forces?","o":["Employee job satisfaction","Threat of new entrants","Supplier bargaining power","Rivalry among competitors"],"a":0,"r":"رضا الموظفين مش من القوى الخمس."},{"n":33,"lec":"7","k":"mcq","q":"Which of the following is an INTERNAL factor in SWOT?","o":["New government regulation","A strong and skilled workforce","A new competitor entering the market","A changing consumer trend"],"a":1,"r":"كفاءة العاملين عامل داخلي (قوة)."},{"n":34,"lec":"7","k":"mcq","q":"Before choosing a competitive strategy, managers should primarily:","o":["Copy the market leader","Choose the most expensive technology","Ignore customer expectations","Assess company capabilities, market conditions, and customer needs"],"a":3,"r":"قبل الاختيار: قدرات الشركة + ظروف السوق + احتياجات العميل."},{"n":35,"lec":"7","k":"mcq","q":"Cost Leadership mainly aims to:","o":["Create the largest product range","Charge the highest possible prices","Build a lower cost structure while maintaining required quality","Invest only in decorative facilities"],"a":2,"r":"بناء هيكل تكلفة أقل مع الحفاظ على الجودة المطلوبة."},{"n":36,"lec":"7","k":"mcq","q":"Differentiation happens when a company:","o":["Copies its main competitors exactly","Offers distinctive benefits that customers value","Targets every market without a plan","Avoids all product innovation"],"a":1,"r":"التمييز = فوائد مميزة العميل بيقدّرها."},{"n":37,"lec":"7","k":"mcq","q":"Which action is an example of SERVICE differentiation?","o":["Moving to a cheaper office","Buying fewer materials","Offering a free car wash after maintenance","Reducing the shop opening hours"],"a":2,"r":"غسيل عربية مجاني بعد الصيانة = تمييز في الخدمة."},{"n":38,"lec":"7","k":"mcq","q":"Focus Strategy means:","o":["Offering all products to all customers","Serving a particular, relatively narrow market segment","Using only a single advertising platform","Reducing costs in every department"],"a":1,"r":"التركيز = شريحة محددة وضيقة."},{"n":39,"lec":"7","k":"mcq","q":"A company is “Stuck in the Middle” when it:","o":["Uses SWOT analysis","Has an effective niche","Lacks both a convincing cost advantage and clear differentiation","Coordinates departments successfully"],"a":2,"r":"لا ميزة تكلفة واضحة ولا تمييز واضح."},{"n":40,"lec":"7","k":"mcq","q":"Which activity best illustrates a functional strategy in a digital printer launch?","o":["Ignoring employee training","Marketing planning the new product campaign with production and HR support","Launching without finance or product development","Allowing each department to work toward unrelated goals"],"a":1,"r":"الاستراتيجية الوظيفية = تنسيق بين الوظائف (تسويق + إنتاج + موارد بشرية) لحملة منتج."},{"n":41,"lec":"8","k":"mcq","q":"As CD sales plummeted in the recorded music industry, how did major retailers such as Best Buy and Walmart respond to replace lost revenue?","o":["They lowered CD prices aggressively to recapture market share from digital platforms.","They diversified by experimenting with new products and reallocating shelf space to other departments.","They merged with major record labels to gain exclusive distribution rights for physical albums.","They shifted entirely to online-only operations and closed their physical retail locations."],"a":1,"r":"بيست باي ووول مارت نوّعوا منتجات وأعادوا توزيع المساحة بدل الإيراد الضايع."},{"n":42,"lec":"8","k":"mcq","q":"According to the chapter, what does organizational survival require when managers face declining traditional markets and intense global competition?","o":["Standardizing existing product lines to minimize operational costs","Relying exclusively on historical performance metrics to guide decisions","Finding ways to diversify and shifting into whole new areas of business","Freezing new investments until market conditions stabilize completely"],"a":2,"r":"البقاء محتاج تنويع ودخول مجالات جديدة."},{"n":43,"lec":"8","k":"mcq","q":"What strategic move did Amazon's CEO Jeff Bezos make to prepare for entering the high-end clothing market?","o":["He hired three women full-time solely to try on size 8 shoes for Web reviews.","He acquired several luxury fashion brick-and-mortar retail chains across Europe.","He discontinued Amazon's electronics and toy divisions to focus on apparel.","He outsourced Amazon's online review system to independent fashion magazines."],"a":0,"r":"بيزوس وظّف ٣ ستات بدوام كامل يقيسوا مقاس ٨ للريفيوهات."},{"n":44,"lec":"8","k":"mcq","q":"Who is typically responsible for developing and overseeing an organization's strategies, and which executives usually form their top management team?","o":["The board of directors, working alongside regional branch supervisors and line managers","The CIO, working independently with middle-level operational coordinators","The human resources director, working with department heads and external consultants","The CEO, working with senior executives such as the COO, CFO, and CIO"],"a":3,"r":"الـ CEO مع كبار التنفيذيين: COO و CFO و CIO."},{"n":45,"lec":"8","k":"mcq","q":"Which of the following is classified under the traditional descriptions of the CEO's role in strategic management?","o":["Political actor","Visionary leader","Structural architect","Monitor of environmental changes"],"a":2,"r":"الهيكلي (Structural architect) من الأوصاف التقليدية لدور الـ CEO."},{"n":46,"lec":"8","k":"mcq","q":"Beyond traditional descriptions, which set of roles accurately reflects other descriptions of the chief executive's strategic role?","o":["Key decision maker, visionary leader, political actor, environmental interpreter, and strategy designer","Financial auditor, operational supervisor, supply chain coordinator, and technical specialist","Structural architect, chief strategist, compliance officer, and developer of control systems","Customer service representative, production scheduler, quality inspector, and budget analyst"],"a":0,"r":"صانع قرار رئيسي، قائد رؤية، فاعل سياسي، مفسّر للبيئة، مصمم استراتيجية."},{"n":47,"lec":"8","k":"mcq","q":"What unique characteristic distinguishes the job of top managers from every other position in an organization?","o":["They focus exclusively on daily operational tasks rather than long-term planning.","They are insulated from external pressures from investors and customers.","They delegate all strategic accountability to middle-level functional managers.","They are ultimately responsible for every decision and action of every organizational employee."],"a":3,"r":"المسؤولية النهائية عن كل قرار وفعل لكل موظف."},{"n":48,"lec":"8","k":"mcq","q":"How is strategic leadership defined in the chapter?","o":["The process of maintaining strict adherence to existing rules and historical procedures","The ability to anticipate, envision, maintain flexibility, think strategically, and work with others to initiate changes for a viable and valuable future","The skill of maximizing short-term quarterly profits by reducing workforce expenses","The authority to make unilateral decisions without input from other organizational members"],"a":1,"r":"استشراف + رؤية + مرونة + تفكير استراتيجي + العمل مع الآخرين."},{"n":49,"lec":"8","k":"mcq","q":"A technology company continuously invests in and protects its proprietary data-analytics capabilities because they provide a distinct competitive advantage across all its services. Which dimension of effective strategic leadership does this illustrate?","o":["Reframing prevailing views by questioning assumptions","Emphasizing ethical organizational decisions and practices","Establishing appropriately balanced organizational controls","Exploiting and maintaining the organization's core competencies"],"a":3,"r":"استغلال والحفاظ على الكفاءات الجوهرية (core competencies)."},{"n":50,"lec":"8","k":"mcq","q":"During a strategy review, a CEO challenges long-held industry beliefs by asking penetrating questions about why the company still uses its traditional distribution model. Which dimension of effective strategic leadership is the CEO demonstrating?","o":["Developing the organization's human capital","Creating and sustaining a strong organizational culture","Reframing prevailing views by asking penetrating questions and questioning assumptions","Creating and maintaining organizational relationships"],"a":2,"r":"إعادة صياغة المفاهيم السائدة بأسئلة تخترق الافتراضات."},{"n":51,"lec":"8","k":"mcq","q":"Which of the following is NOT listed as one of the eight dimensions of effective strategic leadership?","o":["Determining the organization's purpose or vision","Developing the organization's human capital","Eliminating all organizational controls to maximize employee autonomy","Emphasizing ethical organizational decisions and practices"],"a":2,"r":"إلغاء كل الضوابط مش من الأبعاد الثمانية للقيادة الاستراتيجية."},{"n":52,"lec":"8","k":"mcq","q":"Why did CEO John Sztykiel change the strategic planning approach at Spartan Motors?","o":["A fixed one-year strategic plan reviewed quarterly contributed to a drastic drop in sales and profits.","The company's five-year growth plan led to excessive workforce expansion.","Investors demanded the elimination of all long-term financial forecasting.","The company exited the specialty vehicle market to focus on consumer electronics."],"a":0,"r":"خطة سنة واحدة ثابتة بمراجعة ربع سنوية أدت لهبوط حاد في المبيعات والأرباح."},{"n":53,"lec":"8","k":"mcq","q":"How does Spartan Motors currently structure and review its strategic planning process?","o":["It uses a five-year strategic plan that is reviewed once every year.","It uses a three-year strategic plan that the top management team updates every month.","It uses a six-month operational budget with no formal strategic plan.","It uses a one-year strategic plan that is updated every financial quarter."],"a":1,"r":"خطة ٣ سنين والفريق الإداري بيحدثها كل شهر."},{"n":54,"lec":"8","k":"mcq","q":"When the economy floundered and J. C. Penney Company put its 2007 five-year strategic growth plan on hold, what did the CEO implement instead and what was the result?","o":["A permanent downsizing plan that closed half of its stores and reduced inventory","A strict cost-cutting freeze that eliminated employee training and lowered profit margins","An aggressive acquisition plan that purchased rival department store chains","A tentative \"bridge\" plan that improved profit margins without laying off any employees"],"a":3,"r":"خطة جسر مؤقتة حسّنت الهوامش من غير تسريح."},{"n":55,"lec":"8","k":"mcq","q":"What important reality about the strategic management process is highlighted by current business periodicals?","o":["Following the strategic management process guarantees positive financial outcomes.","Highly paid top managers rarely make mistakes when formulating strategies.","Even when managers use the strategic management process, there is no guarantee that chosen strategies will lead to positive outcomes.","Strategic planning eliminates the need for managers to monitor external market shifts."],"a":2,"r":"حتى مع اتباع العملية مفيش ضمان للنتائج الإيجابية."},{"n":56,"lec":"8","k":"mcq","q":"What is strategic flexibility?","o":["The ability to recognize major external changes, quickly commit resources, and recognize when a strategic decision isn't working","The practice of locking capital into long-term fixed assets to prevent impulsive changes","The process of formulating a single rigid strategy and sticking to it regardless of market feedback","The delegation of all financial resource allocation to external shareholders"],"a":0,"r":"المرونة = تتعرف على التغيرات، تلتزم موارد بسرعة، وتعرف لما القرار مش نافع."},{"n":57,"lec":"8","k":"mcq","q":"During an unexpected market downturn, an organization quickly reallocates funds from a stagnant product line to a rapidly growing digital service. Which practice for developing strategic flexibility does this demonstrate?","o":["Getting new ideas and perspectives from outside the organization","Keeping resources fluid and moving them as circumstances warrant","Encouraging leadership unity by making sure everyone is on the same page","Having multiple alternatives when making strategic decisions"],"a":1,"r":"الحفاظ على الموارد سائلة ونقلها حسب الظروف."},{"n":58,"lec":"8","k":"mcq","q":"In an organization trying to build strategic flexibility, employees notice early signs that a newly launched strategy is failing, yet they hesitate to report the flaws to senior executives. Which guideline for developing strategic flexibility is the organization failing to apply?","o":["Encouraging employees to be open about disclosing and sharing negative information","Getting new ideas and perspectives from outside the organization","Encouraging leadership unity across senior management","Keeping financial resources fluid across departments"],"a":0,"r":"المشكلة إن الموظفين مش بيصرّحوا بالمعلومات السلبية."},{"n":59,"lec":"8","k":"mcq","q":"Before committing to a major strategic shift, a top management team invites independent industry experts to share fresh viewpoints and prepares three distinct strategic options. Which two practices for developing strategic flexibility are being applied?","o":["Learning from mistakes and encouraging leadership unity","Getting new ideas from outside the organization and having multiple alternatives when making strategic decisions","Monitoring current results and keeping resources fluid","Disclosing negative information and establishing balanced organizational controls"],"a":1,"r":"أفكار من برّه المنظمة + بدائل متعددة للقرار."},{"n":60,"lec":"8","k":"mcq","q":"Why is it essential for managers to continuously monitor and measure the results of currently used strategies?","o":["To prove to investors that initial strategic assumptions never require adjustment","To ensure that strategic plans remain unchanged for at least five years","To eliminate the need for exploring new external ideas or alternatives","To know what is happening with current strategies and respond quickly if a strategy is not working"],"a":3,"r":"لمعرفة اللي بيحصل والتحرك بسرعة لو الاستراتيجية مش شغالة."},{"n":61,"lec":"9","k":"tf","q":"E-business means running a business entirely or partly through electronic media.","o":["True","False"],"a":0,"r":"الإي-بزنس = تشغيل البيزنس كله أو جزء منه عبر الوسائط الإلكترونية."},{"n":62,"lec":"9","k":"tf","q":"E-business typically pushes a company's operating costs up.","o":["True","False"],"a":1,"r":"الإي-بزنس بيقلل التكاليف التشغيلية، مش بيزوّدها."},{"n":63,"lec":"9","k":"tf","q":"With click and mortar, customers order online and pick up the order at the company's location.","o":["True","False"],"a":0,"r":"كليك أند مورتر = تطلب أونلاين وتستلم من مكان الشركة."},{"n":64,"lec":"9","k":"tf","q":"Customer service does not affect a company's competitive advantage.","o":["True","False"],"a":1,"r":"خدمة العملاء بتأثر مباشرة على الميزة التنافسية."},{"n":65,"lec":"9","k":"tf","q":"Customer service is the job of front-line staff only, not top management.","o":["True","False"],"a":1,"r":"خدمة العملاء مسؤولية الإدارة العليا كمان، مش الفرونت لاين بس."},{"n":66,"lec":"9","k":"tf","q":"Staff training helps create a culture of customer service.","o":["True","False"],"a":0,"r":"تدريب الموظفين بيبني ثقافة خدمة العملاء."},{"n":67,"lec":"9","k":"tf","q":"Basic research and development is typical of pharmaceutical and cosmetics firms.","o":["True","False"],"a":0,"r":"البحث الأساسي سمة شركات الأدوية والتجميل."},{"n":68,"lec":"9","k":"tf","q":"Process innovation is about improving how a product or service is made or delivered.","o":["True","False"],"a":0,"r":"ابتكار العملية = تحسين طريقة الصنع أو التقديم."},{"n":69,"lec":"9","k":"tf","q":"Being first to market means there is no risk of competitors copying you.","o":["True","False"],"a":1,"r":"أول واحد في السوق معرّض للنسخ برضه."},{"n":70,"lec":"9","k":"tf","q":"A follower strategy is always a mistake.","o":["True","False"],"a":1,"r":"استراتيجية التابع مش غلط دايماً؛ إكسيل نجح كتابع لـ Lotus."},{"n":71,"lec":"9","k":"mcq","q":"One benefit of e-business is:","o":["Higher office costs","Lower operating costs","Slower purchase orders","Fewer ways to reach customers"],"a":1,"r":"من فوائد الإي-بزنس: تكاليف تشغيل أقل."},{"n":72,"lec":"9","k":"mcq","q":"Connecting warehouses to central software allows a manager to:","o":["Stop recording stock","Take orders by phone only","Recruit staff online","Monitor stock in many locations from one place"],"a":3,"r":"الربط المركزي بيخليك تتابع المخزون في كل الأماكن من مكان واحد."},{"n":73,"lec":"9","k":"mcq","q":"Which company does the lecture give as a click-and-mortar example?","o":["Walgreens","ESPN","KFC","New Balance"],"a":0,"r":"وولجرينز مثال الكليك أند مورتر."},{"n":74,"lec":"9","k":"mcq","q":"Which of these is NOT a pillar of great customer service?","o":["Meet customer needs","Communicate with customers","Train employees","Raise prices every year"],"a":3,"r":"رفع الأسعار كل سنة مش من ركائز خدمة العملاء."},{"n":75,"lec":"9","k":"mcq","q":"Which company is cited for training staff on customer satisfaction?","o":["Procter & Gamble","Microsoft","Singapore Airlines","Walgreens"],"a":2,"r":"سينغافور إيرلاينز مثال تدريب الموظفين على رضا العملاء."},{"n":76,"lec":"9","k":"mcq","q":"New Balance is given as an example of:","o":["Cutting research spending","Offering designs that suit many customers","Click and mortar","Being a follower"],"a":1,"r":"نيو بالانس = تصاميم تناسب عملاء كتير."},{"n":77,"lec":"9","k":"mcq","q":"Which of these is NOT an area to focus innovation on?","o":["Advertising budgets","Basic research","Product development","Process development"],"a":0,"r":"مجالات الابتكار: بحث أساسي، تطوير منتج، تطوير عملية. مش ميزانيات الإعلان."},{"n":78,"lec":"9","k":"mcq","q":"What is an advantage of being the first mover?","o":["No risk of copying","Low operating cost","Good reputation and first profits","Certain market acceptance"],"a":2,"r":"أول واحد في السوق بيكسب سمعة وأرباح أول السوق."},{"n":79,"lec":"9","k":"mcq","q":"The first KFC in China is an example of:","o":["A follower strategy","Being a first mover","Process cost cutting","Click and mortar"],"a":1,"r":"أول KFC في الصين = رائد أول (first mover)."},{"n":80,"lec":"9","k":"mcq","q":"Lotus 1-2-3 followed by the more successful Microsoft Excel shows:","o":["A first mover always winning","Basic research","A follower that became more successful","Online hiring"],"a":2,"r":"تابع (إكسيل) بقى أنجح من الرائد (Lotus)."}];
+const LEC = {6:"محاضرة ٦",7:"محاضرة ٧",8:"محاضرة ٨",9:"محاضرة ٩"};
+const KIND = {tf:"صح / خطأ", mcq:"اختيار من متعدد"};
+const KEY = "sp_doctor_quiz_v1";
+const FILTERS = [["all","كل الـ٨٠"],["6","محاضرة ٦"],["7","محاضرة ٧"],["8","محاضرة ٨"],["9","محاضرة ٩"]];
+const ar = n => String(n).replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[+d]);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const el = h => { const d=document.createElement("div"); d.innerHTML=h.trim(); return d.firstElementChild; };
+const app = document.getElementById("app");
+let S = null, homeFilter = "all";
+
+const load  = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch(e){ return null; } };
+const save  = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+const clear = () => { try { localStorage.removeItem(KEY); } catch(e){} };
+const idxFor = f => DATA.map((q,i)=>i).filter(i => f==="all" || DATA[i].lec===f);
+const active = () => { const s=load(); return (s && s.pos>0 && s.pos<s.queue.length) ? s : null; };
+
+function home(){
+  const a = active();
+  if(a) homeFilter = a.filter;
+  const resume = !!(a && a.filter===homeFilter);
+  const n = idxFor(homeFilter).length;
+  app.innerHTML = "";
+  const card = el(`<div class="card">
+    <div class="row"><span class="badge">أسئلة الشرائح</span><span class="muted">${ar(DATA.length)} سؤال · ٤ محاضرات</span></div>
+    <p style="margin:12px 0 0;font-size:15px;color:#334155">سؤال واحد في المرة، تختار الإجابة وتعرف صح ولا غلط فورًا، واللي تغلط فيه يرجعلك تاني لحد ما تخلصه كله صح.</p>
+    <div class="muted" style="margin-top:14px;font-size:13px">الأسئلة من آخر شرائح محاضرات ٦ و٧ و٨ و٩ بس — محاضرات ١ و٢ و٣ و٤ و٥ ملهاش أسئلة في آخر الشرائح.</div>
+    <div class="muted" style="margin-top:16px;font-weight:700;color:#334155">اختار من فين تبدأ</div>
+    <div class="chips" id="chips"></div>
+    <div id="actions"></div>
+    <div class="hint">تقدّمك محفوظ لو قفلت الصفحة</div>
+  </div>`);
+  app.appendChild(card);
+  const chips = card.querySelector("#chips");
+  FILTERS.forEach(([k,label])=>{
+    const b = el(`<button class="chip ${k===homeFilter?"on":""}">${label} · ${ar(idxFor(k).length)}</button>`);
+    b.onclick = () => { homeFilter = k; home(); };
+    chips.appendChild(b);
+  });
+  const acts = card.querySelector("#actions");
+  const go = el(`<button class="btn">${resume ? "كمّل من حيث وقفت" : "ابدأ · "+ar(n)+" سؤال"}</button>`);
+  go.onclick = () => {
+    if(resume){ S = a; render(); }
+    else { S = {filter:homeFilter, queue:idxFor(homeFilter), pos:0, right:0, wrong:0, everWrong:[]}; save(); render(); }
+  };
+  acts.appendChild(go);
+  if(resume){
+    acts.appendChild(el(`<div class="muted" style="margin-top:10px;text-align:center">وقفت عند سؤال ${ar(a.pos+1)} · صح ${ar(a.right)} · غلط ${ar(a.wrong)}</div>`));
+    const r = el(`<button class="btn ghost">ابدأ من الأول</button>`);
+    r.onclick = () => { clear(); home(); };
+    acts.appendChild(r);
+  }
+}
+
+function render(){
+  if(!S) return home();
+  if(S.pos >= S.queue.length) return finish();
+  const q = DATA[S.queue[S.pos]];
+  const total = S.queue.length, left = total - S.pos;
+  app.innerHTML = "";
+  const card = el(`<div class="card">
+    <div class="topbar">
+      <button class="x" id="x" aria-label="خروج">✕</button>
+      <div style="flex:1">
+        <div class="row" style="margin-bottom:6px">
+          <span class="qnum">فاضل ${ar(left)} سؤال</span>
+          <span class="stats"><span class="pill ok">صح ${ar(S.right)}</span><span class="pill bad">غلط ${ar(S.wrong)}</span></span>
+        </div>
+        <div class="bar"><i style="width:${Math.round((S.pos/total)*100)}%"></i></div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:14px"><span class="badge">${LEC[q.lec]} · ${KIND[q.k]}</span><span class="qnum">سؤال ${ar(q.n)}</span></div>
+    <div class="qtext">${esc(q.q)}</div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb"></div>
+    <div id="after"></div>
+  </div>`);
+  app.appendChild(card);
+  card.querySelector("#x").onclick = () => { save(); S = null; home(); };
+  const opts = card.querySelector("#opts");
+  const keys = ["A","B","C","D"];
+  q.o.forEach((txt,i)=>{
+    const b = el(`<button class="opt"><span class="k">${keys[i]}</span><span class="t">${esc(txt)}</span></button>`);
+    if(q.o.length===2) b.querySelector(".k").style.display = "none";
+    b.onclick = () => pick(i, b, card, q);
+    opts.appendChild(b);
+  });
+}
+
+function pick(i, btn, card, q){
+  if(card.dataset.locked) return;
+  card.dataset.locked = "1";
+  const all = [...card.querySelectorAll(".opt")];
+  all.forEach(b => b.disabled = true);
+  const fb = card.querySelector("#fb"), after = card.querySelector("#after");
+  if(q.a === i){
+    btn.classList.add("correct");
+    S.right++;
+    fb.className = "fb ok show";
+    fb.innerHTML = `<b>صح ✓</b><div class="why">${esc(q.r)}</div>`;
+    save();
+    setTimeout(() => { S.pos++; save(); render(); }, 900);
+  } else {
+    btn.classList.add("wrong");
+    all[q.a].classList.add("correct");
+    all.forEach((b,j) => { if(j!==i && j!==q.a) b.classList.add("dim"); });
+    S.wrong++;
+    if(!S.everWrong.includes(q.n)) S.everWrong.push(q.n);
+    S.queue.push(S.queue[S.pos]);
+    fb.className = "fb no show";
+    fb.innerHTML = `<b>غلط ✗</b><div class="ans">${esc(q.o[q.a])}</div><div class="why">${esc(q.r)}</div>`;
+    const nb = el(`<button class="btn">التالي</button>`);
+    nb.onclick = () => { S.pos++; save(); render(); };
+    after.appendChild(nb);
+    save();
+  }
+}
+
+function finish(){
+  const total = idxFor(S.filter).length, wrongN = S.everWrong.length;
+  app.innerHTML = "";
+  const card = el(`<div class="card">
+    <div class="badge">خلصت</div>
+    <div class="done-num">${ar(total)}/${ar(total)}</div>
+    <div class="done-sub">كل الأسئلة عدّت صح ✓</div>
+    <div class="row" style="justify-content:center;gap:10px;margin-bottom:8px">
+      <span class="pill ok">إجابات صح ${ar(S.right)}</span><span class="pill bad">غلط ${ar(S.wrong)}</span>
+    </div>
+    ${wrongN ? `<div class="muted" style="margin-top:14px;font-weight:700;color:#334155">الأسئلة اللي غلطت فيها (${ar(wrongN)})</div><ul class="list" id="wl"></ul>` : `<div class="muted" style="text-align:center;margin-top:10px">مفيش ولا غلطة. تمام.</div>`}
+    <button class="btn" id="again">لفّة تانية من الأول</button>
+    <button class="btn ghost" id="onlywrong" ${wrongN?"":"style='display:none'"}>لفّة على اللي غلطت فيه بس</button>
+  </div>`);
+  app.appendChild(card);
+  const wl = card.querySelector("#wl");
+  if(wl) S.everWrong.slice().sort((a,b)=>a-b).forEach(n => {
+    wl.appendChild(el(`<li><span class="n">${ar(n)}</span><span class="q">${esc(DATA[n-1].q)}</span></li>`));
+  });
+  card.querySelector("#again").onclick = () => { S = {filter:S.filter, queue:idxFor(S.filter), pos:0, right:0, wrong:0, everWrong:[]}; save(); render(); };
+  const ow = card.querySelector("#onlywrong");
+  if(ow) ow.onclick = () => { S = {filter:S.filter, queue:S.everWrong.map(n=>n-1), pos:0, right:0, wrong:0, everWrong:[]}; save(); render(); };
+}
+
+S = load();
+if(S && S.pos >= S.queue.length){ clear(); S = null; }
+if(S && S.pos > 0) render(); else { S = null; home(); }
+</script>
+</body>
+</html>
