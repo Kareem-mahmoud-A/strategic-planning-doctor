@@ -143,6 +143,7 @@ function home(){
     else { S = {filter:homeFilter, queue:idxFor(homeFilter), pos:0, right:0, wrong:0, everWrong:[]}; save(); render(); }
   };
   acts.appendChild(go);
+  acts.appendChild(el(`<a class="btn ghost" href="cram.html" style="text-decoration:none;margin-top:10px">مراجعة سريعة · السؤال وبعده الإجابة</a>`));
   if(resume){
     acts.appendChild(el(`<div class="muted" style="margin-top:10px;text-align:center">وقفت عند سؤال ${ar(a.pos+1)} · صح ${ar(a.right)} · غلط ${ar(a.wrong)}</div>`));
     const r = el(`<button class="btn ghost">ابدأ من الأول</button>`);
