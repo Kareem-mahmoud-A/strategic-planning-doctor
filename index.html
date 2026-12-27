@@ -186,10 +186,15 @@ function home(){
   });
 
   const acts = card.querySelector("#actions");
+  if(!n){
+    acts.appendChild(el(`<button class="btn ghost" disabled style="opacity:.6">مفيش أسئلة في الاختيار دا</button>`));
+    acts.appendChild(el(`<div class="hint" style="margin-top:10px">غيّر المحاضرة أو المصدر فوق</div>`));
+    return;
+  }
   const go = el(`<button class="btn">${resume ? "كمّل من حيث وقفت" : "ابدأ · "+ar(n)+" سؤال"}</button>`);
   go.onclick = () => {
     if(resume){ S = a; render(); }
-    else { const q = idxFor(fLec,fSrc); S = {fLec, fSrc, queue:q, total:q.length, pos:0, right:0, wrong:0, everWrong:[]}; save(); render(); }
+    else { const q = idxFor(fLec,fSrc); if(!q.length) return; S = {fLec, fSrc, queue:q, total:q.length, pos:0, right:0, wrong:0, everWrong:[]}; save(); render(); }
   };
   acts.appendChild(go);
   if(resume){
